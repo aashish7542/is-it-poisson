@@ -1,4 +1,5 @@
 import numpy as np
+import math
 
 def poisson_arrivals(rate, T, seed):
     if rate <= 0 or T <= 0:
@@ -20,7 +21,12 @@ def poisson_arrivals(rate, T, seed):
     
 
 def regular_arrivals(rate, T, seed):
-    pass
+    if rate <= 0 or T <= 0:
+        raise ValueError("Rate and T must be positive.")
+    count = math.ceil(rate*T)
+    n = np.arange(count)
+    arrivals = n / rate
+    return arrivals
 
 
 def bursty_arrivals(rate, T, seed):
@@ -33,6 +39,6 @@ if __name__ == "__main__":
     T = 10    # total time
     seed = 42 # random seed for reproducibility
 
-    arrivals = poisson_arrivals(5,2,42)
+    arrivals = regular_arrivals(1.3, 7.9, 42)
     print("Poisson Arrivals:", [f"{num:.2f}" for num in arrivals])
 

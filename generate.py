@@ -14,6 +14,7 @@ def poisson_arrivals(rate, T, seed):
         if current_time > T:
             break
         arrivals.append(current_time)
+    arrivals = np.array(arrivals)
     return arrivals
 
     
@@ -24,4 +25,14 @@ def regular_arrivals(rate, T, seed):
 
 def bursty_arrivals(rate, T, seed):
     pass
+
+
+if __name__ == "__main__":
+    # Example usage
+    rate = 5  # events per unit time
+    T = 10    # total time
+    seed = 42 # random seed for reproducibility
+
+    arrivals = poisson_arrivals(5,2,42)
+    print("Poisson Arrivals:", [f"{num:.2f}" for num in arrivals])
 

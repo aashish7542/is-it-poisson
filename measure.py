@@ -1,5 +1,17 @@
+import math
+import numpy as np
+
 def count_per_window(times, T, window):
-    pass
+    window_count = math.ceil(T / window)
+    counts = np.zeroes(window_count, dtype = int)
+    for i in times:
+        if i < 0 or i >= T:
+            raise ValueError("All times must be in the range [0, T).")
+        k = int(i // window)
+        counts[k] += 1
+    return counts
+        
+
 
 
 def interarrival_times(times):

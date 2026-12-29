@@ -29,7 +29,7 @@ def regular_arrivals(rate, T, seed):
     return arrivals
 
 
-def bursty_arrivals(rate, T, seed):
+def bursty_arrivals(rate, T, seed, cluster_size=20, cluster_fraction=0.5):
     if rate <= 0 or T <= 0:
         raise ValueError("Rate and T must be positive.")
     rng = np.random.default_rng(seed)
@@ -60,6 +60,6 @@ if __name__ == "__main__":
     T = 10    # total time
     seed = 42 # random seed for reproducibility
 
-    arrivals = regular_arrivals(1.3, 7.9, 42)
-    print("Poisson Arrivals:", [f"{num:.2f}" for num in arrivals])
+    arrivals = bursty_arrivals(1.3, 25, 42, 20, 0.5)
+    print("Bursty Arrivals:", [f"{num:.2f}" for num in arrivals])
 

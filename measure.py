@@ -18,6 +18,13 @@ def interarrival_times(times):
     return np.diff(np.array(times))
 
 def your_statistic(counts):
-    pass
+    _mean = np.mean(np.array(counts))
+    _var = np.var(np.array(counts))
+    if _mean != 0:
+        percentage_difference = (_mean - _var) * 100 / _mean
+    else:
+        percentage_difference = 0
+    return percentage_difference
+
 
 

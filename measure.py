@@ -17,14 +17,23 @@ def count_per_window(times, T, window):
 def interarrival_times(times):
     return np.diff(np.array(times))
 
-def your_statistic(counts):
-    _mean = np.mean(np.array(counts))
-    _var = np.var(np.array(counts))
-    if _mean != 0:
-        percentage_difference = (_mean - _var) * 100 / _mean
-    else:
-        percentage_difference = 0
-    return percentage_difference
+def mean_var_gap_percentage(counts):
+     """Return (mean - variance) as a percentage of the mean of counts.
 
+    For Poisson data the mean equals the variance, so:
+      near 0   : consistent with Poisson (some random wobble is normal)
+      positive : variance < mean, counts too even (regular)
+      negative : variance > mean, counts too spread out (bursty)
+
+    Returns np.nan if the mean is 0 (no events).
+    """
+     _mean = np.mean(counts)
+     _var = np.var(counts)
+     if _mean != 0:
+             percentage_difference = (_mean - _var) * 100 / _mean 
+     else:
+             return np.nan
+     return percentage_difference
+     
 
 

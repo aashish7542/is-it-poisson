@@ -12,8 +12,7 @@ def count_per_window(times, T, window):
     return counts
         
 def interarrival_times(times):
-    pass
-
+    return np.diff(np.array(times))
 
 def your_statistic(counts):
     pass

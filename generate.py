@@ -18,7 +18,7 @@ def poisson_arrivals(rate, T, seed):
     arrivals = np.array(arrivals)
     return arrivals
 
-    
+  
 
 def regular_arrivals(rate, T, seed):
     if rate <= 0 or T <= 0:
@@ -53,13 +53,4 @@ def bursty_arrivals(rate, T, seed, cluster_size=20, cluster_fraction=0.5):
     return np.sort(arrivals)
     
 
-
-if __name__ == "__main__":
-    # Example usage
-    rate = 5  # events per unit time
-    T = 10    # total time
-    seed = 42 # random seed for reproducibility
-
-    arrivals = bursty_arrivals(1.3, 25, 42, 20, 0.5)
-    print("Bursty Arrivals:", [f"{num:.2f}" for num in arrivals])
 

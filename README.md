@@ -11,3 +11,13 @@ check.py uses the function from these two files to report the results, and as of
 Poisson is not exactly 0 due to some randomness. One gap is that, even if the statistics is close to 0, it may not be confirmed whether this is poisson, because even bursty arrivals could be randomly put together so that it's result is close to 0. Other random datasets and also have their mean and variance close to each other, which will give 0.
 
 Our window size (in measure.py) impacts the count array, so our stats heavily depend on that parameter, and could give unexpected results.
+
+## How to run
+You need Python 3 and Git.
+
+```
+git clone https://github.com/aashish7542/is-it-poisson
+cd is-it-poisson
+pip install -r requirements.txt
+python check.py
+```
